@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Прикольный котик</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background:#222;
+    color:white;
+    font-family:Arial,sans-serif;
+    overflow:hidden;
+}
+
+.cat{
+    position:relative;
+    width:220px;
+    height:180px;
+}
+
+.face{
+    width:220px;
+    height:180px;
+    background:#ffb347;
+    border-radius:50%;
+    position:relative;
+}
+
+.eye{
+    width:50px;
+    height:50px;
+    background:white;
+    border-radius:50%;
+    position:absolute;
+    top:50px;
+    overflow:hidden;
+}
+
+.left{ left:45px; }
+.right{ right:45px; }
+
+.pupil{
+    width:20px;
+    height:20px;
+    background:black;
+    border-radius:50%;
+    position:absolute;
+    top:15px;
+    left:15px;
+}
+
+.nose{
+    width:20px;
+    height:15px;
+    background:pink;
+    position:absolute;
+    left:100px;
+    top:100px;
+    border-radius:50%;
+}
+
+button{
+    margin-top:30px;
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<h1>🐱 Магический котик</h1>
+
+<div class="cat">
+    <div class="face">
+        <div class="eye left">
+            <div class="pupil" id="p1"></div>
+        </div>
+
+        <div class="eye right">
+            <div class="pupil" id="p2"></div>
+        </div>
+
+        <div class="nose"></div>
+    </div>
+</div>
+
+<button onclick="magic()">Нажми меня</button>
+
+<h2 id="text"></h2>
+
+<script>
+const pupils = document.querySelectorAll(".pupil");
+
+document.addEventListener("mousemove", (e) => {
+    pupils.forEach(pupil => {
+        const eye = pupil.parentElement;
+        const rect = eye.getBoundingClientRect();
+
+        const x = e.clientX - (rect.left + rect.width/2);
+        const y = e.clientY - (rect.top + rect.height/2);
+
+        const angle = Math.atan2(y, x);
+
+        pupil.style.left = 15 + Math.cos(angle) * 10 + "px";
+        pupil.style.top = 15 + Math.sin(angle) * 10 + "px";
+    });
+});
+
+function magic(){
+    const messages = [
+        "🍕 Сегодня твой день!",
+        "💰 Скоро повезёт!",
+        "🎮 Пора играть!",
+        "😎 Ты легенда!",
+        "🚀 У тебя всё получится!",
+        "🔥 Котик одобряет!"
+    ];
+
+    document.getElementById("text").innerText =
+        messages[Math.floor(Math.random() * messages.length)];
+}
+</script>
+
+</body>
+</html>
